@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Terracotta accent, carried over from the original site's #bd5d38 */
+  --color-clay-50: #fbf4f0;
+  --color-clay-100: #f5e3d9;
+  --color-clay-200: #ebc4b0;
+  --color-clay-300: #de9e80;
+  --color-clay-400: #cf7955;
+  --color-clay-500: #bd5d38;
+  --color-clay-600: #a24a2b;
+  --color-clay-700: #823b24;
+  --color-clay-800: #5f2c1c;
+  --color-clay-900: #3d1d13;
+
+  --color-paper: #faf7f2;
+  --color-ink: #1c1917;
+  --color-night: #151210;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-paper font-sans text-stone-700 antialiased dark:bg-night dark:text-stone-300;
+  }
+  h1, h2, h3 {
+    @apply font-display text-ink dark:text-stone-50;
+    text-wrap: balance;
+  }
+  ::selection {
+    @apply bg-clay-200 text-clay-900;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-clay-500;
+  }
+}
+
+/* Fade sections in as they enter the viewport */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  body { background: white; color: black; }
+  aside { position: static !important; height: auto !important; }
+}
