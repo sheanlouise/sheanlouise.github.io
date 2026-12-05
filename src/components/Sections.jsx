@@ -1,6 +1,6 @@
 import { FiArrowUpRight, FiCheck } from 'react-icons/fi';
 import { LuAmphora, LuBookOpen, LuGuitar, LuGamepad2 } from 'react-icons/lu';
-import { profile, experience, education, skills, portfolio, interests } from '../data/resume';
+import { profile, experience, education, skills, projects, wordpress, interests } from '../data/resume';
 
 function Section({ id, index, title, children }) {
   return (
@@ -60,7 +60,7 @@ export function Experience({ index }) {
             <h3 className="mt-2 text-xl font-semibold">
               {job.role} <span className="text-stone-400">·</span> {job.company}
             </h3>
-            <p className="text-sm text-stone-500">{job.place}</p>
+            {job.place && <p className="text-sm text-stone-500">{job.place}</p>}
             <ul className="mt-4 space-y-2">
               {job.points.map((point) => (
                 <li key={point} className="flex gap-3 leading-relaxed">
@@ -86,7 +86,7 @@ export function Experience({ index }) {
 export function Education({ index }) {
   return (
     <Section id="education" index={index} title="Education">
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className={`grid gap-4 ${education.length > 1 ? 'sm:grid-cols-2' : ''}`}>
         {education.map((e) => (
           <article
             key={e.school}
@@ -126,34 +126,73 @@ export function Skills({ index }) {
   );
 }
 
-export function Portfolio({ index }) {
+export function Projects({ index }) {
   return (
-    <Section id="portfolio" index={index} title="Portfolio">
-      <p className="mb-8 max-w-prose">A selection of sites I have built or worked on for clients.</p>
-      <ul className="grid gap-3 sm:grid-cols-2">
-        {portfolio.map((site) => {
-          const [domain, ...rest] = site.split('/');
+    <Section id="projects" index={index} title="Projects">
+      <ul className="grid gap-4">
+        {projects.map((p) => {
+          const body = (
+            <>
+              <div className="flex items-start justify-between gap-4">
+                <h3 className="text-xl font-semibold">{p.name}</h3>
+                {p.url ? (
+                  <FiArrowUpRight
+                    className="mt-1 size-5 shrink-0 text-stone-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-clay-500"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <span className="shrink-0 rounded-full bg-stone-200 px-2.5 py-1 text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">
+                    {p.status}
+                  </span>
+                )}
+              </div>
+              <p className="mt-2 leading-relaxed">{p.description}</p>
+              {p.url && <p className="mt-2 text-sm font-medium text-clay-600 dark:text-clay-300">{p.url.replace(/^https?:\/\//, '')}</p>}
+              <ul className="mt-4 flex flex-wrap gap-2" aria-label="Built with">
+                {p.stack.map((t) => (
+                  <Tag key={t}>{t}</Tag>
+                ))}
+              </ul>
+            </>
+          );
+          const cls =
+            'block h-full rounded-2xl border border-stone-200 bg-white/60 p-6 dark:border-stone-800 dark:bg-stone-900/40';
           return (
-            <li key={site}>
-              <a
-                href={`https://${site}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex h-full items-center justify-between gap-4 rounded-2xl border border-stone-200 bg-white/60 px-5 py-4 transition hover:-translate-y-0.5 hover:border-clay-300 hover:shadow-lg hover:shadow-clay-900/5 dark:border-stone-800 dark:bg-stone-900/40 dark:hover:border-clay-700"
-              >
-                <span className="min-w-0">
-                  <span className="block truncate font-display text-lg font-semibold text-ink dark:text-stone-100">{domain}</span>
-                  {rest.length > 0 && <span className="block truncate text-xs text-stone-500">/{rest.join('/')}</span>}
-                </span>
-                <FiArrowUpRight
-                  className="size-5 shrink-0 text-stone-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-clay-500"
-                  aria-hidden="true"
-                />
-              </a>
+            <li key={p.name}>
+              {p.url ? (
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`group ${cls} transition hover:-translate-y-0.5 hover:border-clay-300 hover:shadow-lg hover:shadow-clay-900/5 dark:hover:border-clay-700`}
+                >
+                  {body}
+                </a>
+              ) : (
+                <div className={cls}>{body}</div>
+              )}
             </li>
           );
         })}
       </ul>
+    </Section>
+  );
+}
+
+export function Portfolio({ index }) {
+  return (
+    <Section id="portfolio" index={index} title="WordPress portfolio">
+      <div className="rounded-3xl bg-stone-900 p-8 text-stone-200 sm:p-10 dark:bg-stone-900/70">
+        <p className="font-display text-6xl font-bold text-clay-400 sm:text-7xl">35+</p>
+        <p className="mt-3 max-w-prose text-lg leading-relaxed">{wordpress.summary}</p>
+        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Sectors">
+          {wordpress.sectors.map((s) => (
+            <li key={s} className="rounded-full border border-stone-700 px-3 py-1.5 text-sm text-stone-200">
+              {s}
+            </li>
+          ))}
+        </ul>
+      </div>
     </Section>
   );
 }

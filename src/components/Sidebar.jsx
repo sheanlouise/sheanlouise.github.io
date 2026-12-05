@@ -1,4 +1,4 @@
-import { FiMail, FiMapPin, FiMoon, FiSun } from 'react-icons/fi';
+import { FiMail, FiMapPin, FiMoon, FiPhone, FiSun } from 'react-icons/fi';
 import { profile } from '../data/resume';
 import { useTheme } from '../hooks';
 import { SocialIcon } from './Icons';
@@ -43,7 +43,7 @@ export function MobileNav({ sections, active }) {
 
 export function Sidebar({ sections, active }) {
   return (
-    <aside className="flex flex-col pt-12 lg:sticky lg:top-0 lg:h-dvh lg:py-16">
+    <aside className="flex flex-col pt-12 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto lg:py-12 lg:[scrollbar-width:none]">
       <div className="flex items-start justify-between">
         <img
           src={photo}
@@ -52,7 +52,24 @@ export function Sidebar({ sections, active }) {
           height="480"
           className="size-24 rounded-3xl object-cover shadow-lg shadow-clay-900/10 ring-4 ring-white lg:size-32 dark:ring-stone-800"
         />
-        <ThemeToggle />
+        <div className="flex gap-2">
+          <ul className="no-print flex gap-2">
+            {profile.socials.map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className="grid size-10 place-items-center rounded-full bg-stone-900 text-stone-50 transition hover:-translate-y-0.5 hover:bg-clay-500 dark:bg-stone-800 dark:hover:bg-clay-500"
+                >
+                  <SocialIcon name={s.icon} className="size-4" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ThemeToggle />
+        </div>
       </div>
 
       <h1 className="mt-8 text-4xl font-bold tracking-tight sm:text-5xl">
@@ -60,6 +77,7 @@ export function Sidebar({ sections, active }) {
         <span className="block text-clay-500">{profile.lastName}</span>
       </h1>
       <p className="mt-3 text-lg font-medium text-stone-900 dark:text-stone-100">{profile.role}</p>
+      <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">{profile.stack}</p>
 
       <ul className="mt-5 space-y-2 text-sm">
         <li className="flex items-center gap-2">
@@ -72,9 +90,15 @@ export function Sidebar({ sections, active }) {
             {profile.email}
           </a>
         </li>
+        <li className="flex items-center gap-2">
+          <FiPhone className="text-clay-500" aria-hidden="true" />
+          <a href={`tel:${profile.phone.replace(/\s/g, '')}`} className="underline-offset-4 hover:text-clay-600 hover:underline dark:hover:text-clay-300">
+            {profile.phone}
+          </a>
+        </li>
       </ul>
 
-      <nav aria-label="Sections" className="no-print mt-14 hidden lg:block">
+      <nav aria-label="Sections" className="no-print mt-10 hidden lg:block">
         <ul className="space-y-1">
           {sections.map((s) => {
             const isActive = active === s.id;
@@ -100,21 +124,6 @@ export function Sidebar({ sections, active }) {
         </ul>
       </nav>
 
-      <ul className="no-print mt-10 flex gap-3 lg:mt-auto">
-        {profile.socials.map((s) => (
-          <li key={s.label}>
-            <a
-              href={s.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={s.label}
-              className="grid size-10 place-items-center rounded-full bg-stone-900 text-stone-50 transition hover:-translate-y-0.5 hover:bg-clay-500 dark:bg-stone-800 dark:hover:bg-clay-500"
-            >
-              <SocialIcon name={s.icon} className="size-4" />
-            </a>
-          </li>
-        ))}
-      </ul>
     </aside>
   );
 }

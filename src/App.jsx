@@ -1,14 +1,15 @@
 import { FiArrowUp } from 'react-icons/fi';
 import { MobileNav, Sidebar } from './components/Sidebar';
-import { About, Education, Experience, Interests, Portfolio, Skills } from './components/Sections';
+import { About, Education, Experience, Interests, Portfolio, Projects, Skills } from './components/Sections';
 import { useActiveSection, useReveal } from './hooks';
 import { profile } from './data/resume';
 
 const sections = [
   { id: 'about', label: 'About', Component: About },
   { id: 'experience', label: 'Experience', Component: Experience },
+  { id: 'projects', label: 'Projects', Component: Projects },
   { id: 'skills', label: 'Skills', Component: Skills },
-  { id: 'portfolio', label: 'Portfolio', Component: Portfolio },
+  { id: 'portfolio', label: 'WordPress', Component: Portfolio },
   { id: 'education', label: 'Education', Component: Education },
   { id: 'interests', label: 'Interests', Component: Interests },
 ];
