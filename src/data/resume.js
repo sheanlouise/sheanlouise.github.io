@@ -28,8 +28,9 @@ export const experience = [
     points: [
       'Build and maintain WordPress sites for Australian clients.',
       'Built the Mowers Galore WooCommerce store and its automatic product import.',
+      'Built a custom WordPress plugin for Zip (buy-now-pay-later) landing pages.',
     ],
-    tags: ['WordPress', 'WooCommerce', 'Product imports'],
+    tags: ['WordPress', 'WooCommerce', 'Custom plugins', 'Zip', 'Product imports'],
   },
   {
     role: 'Web Developer',
@@ -39,9 +40,8 @@ export const experience = [
     points: [
       'Built a front-end website with Laravel.',
       'Set up WordPress sites and third-party integrations.',
-      'Built a custom WordPress plugin for Zip (buy-now-pay-later) landing pages.',
     ],
-    tags: ['Laravel', 'WordPress', 'Custom plugins', 'Zip'],
+    tags: ['Laravel', 'WordPress', 'Integrations'],
   },
   {
     role: 'Web Developer',
@@ -99,14 +99,31 @@ export const projects = [
   },
 ];
 
+// Sites listed under each industry in the WordPress portfolio.
+// Names containing "dev" (staging/dev copies) have the "dev" part stripped on display.
 export const wordpress = {
   summary: 'Built and maintained 35+ WordPress sites for Australian and overseas clients.',
   sectors: [
-    'Retail & e-commerce',
-    'Trades & transport',
-    'Health & science',
-    'Professional services',
-    'Education & media',
+    {
+      name: 'Retail & e-commerce',
+      sites: ['Mowers Galore', 'Just Cushions', 'Cushy', 'The Glasshouse Company', 'Plastics2U', 'The Whisky Club', 'Pool Poppits'],
+    },
+    {
+      name: 'Trades & transport',
+      sites: ['Icon Transport Solutions', 'Best Exhaust', 'Adams Engineering', 'MOCA Construction'],
+    },
+    {
+      name: 'Health & science',
+      sites: ['Dartnells Pharmacy', 'Biocellix', 'Epsilon'],
+    },
+    {
+      name: 'Professional services',
+      sites: ['Yield Financial', 'Force IT', 'J3 Trainers & Consultants', 'jmwebvision'],
+    },
+    {
+      name: 'Education & media',
+      sites: ['365 Dental Training', 'Sushi@ School'],
+    },
   ],
 };
 
@@ -137,8 +154,24 @@ export const education = [
 ];
 
 export const interests = [
-  { title: 'Pottery', text: 'I make and sell clay pots. It started as a way to help support my family and became a craft I love.' },
-  { title: 'Web comics', text: 'Reading is how I unwind, especially web comics, where the art brings the story to life.' },
-  { title: 'Guitar', text: 'Playing guitar keeps me away from screens for a while.' },
-  { title: 'Games & films', text: 'Online games to de-stress, and movies from every genre.' },
+  {
+    title: 'AI-assisted development',
+    text: 'Building workflows with Claude Code and MCP servers that handle the repetitive parts of web work.',
+    icon: 'ai',
+  },
+  {
+    title: 'Building my own products',
+    text: 'Taking my own ideas from first sketch to launch: Kahon, Grey Owls Tracker and Posora.',
+    icon: 'rocket',
+  },
+  {
+    title: 'Linux & tooling',
+    text: 'Running Fedora day to day, and writing small scripts and tools to make my setup work the way I want.',
+    icon: 'terminal',
+  },
+  {
+    title: 'Fast websites',
+    text: 'Chasing better PageSpeed and Core Web Vitals scores on the sites I build.',
+    icon: 'gauge',
+  },
 ];

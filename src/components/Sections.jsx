@@ -1,5 +1,6 @@
 import { FiArrowUpRight, FiCheck } from 'react-icons/fi';
-import { LuAmphora, LuBookOpen, LuGuitar, LuGamepad2 } from 'react-icons/lu';
+import { useState } from 'react';
+import { LuGauge, LuRocket, LuSparkles, LuSquareTerminal } from 'react-icons/lu';
 import { profile, experience, education, skills, projects, wordpress, interests } from '../data/resume';
 
 function Section({ id, index, title, children }) {
@@ -179,32 +180,72 @@ export function Projects({ index }) {
   );
 }
 
+// Hide "dev" in site names (e.g. staging copies like "tfonlinedev").
+const cleanSiteName = (name) =>
+  name
+    .replace(/[\s._-]*\bdev\b[\s._-]*/gi, ' ')
+    .replace(/dev$/i, '')
+    .trim();
+
 export function Portfolio({ index }) {
+  const [open, setOpen] = useState(wordpress.sectors[0]?.name ?? null);
+  const active = wordpress.sectors.find((s) => s.name === open);
+
   return (
     <Section id="portfolio" index={index} title="WordPress portfolio">
       <div className="rounded-3xl bg-stone-900 p-8 text-stone-200 sm:p-10 dark:bg-stone-900/70">
         <p className="font-display text-6xl font-bold text-clay-400 sm:text-7xl">35+</p>
         <p className="mt-3 max-w-prose text-lg leading-relaxed">{wordpress.summary}</p>
-        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Sectors">
-          {wordpress.sectors.map((s) => (
-            <li key={s} className="rounded-full border border-stone-700 px-3 py-1.5 text-sm text-stone-200">
-              {s}
-            </li>
-          ))}
+        <p className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-stone-400">Browse by industry</p>
+        <ul className="mt-3 flex flex-wrap gap-2" aria-label="Industries">
+          {wordpress.sectors.map((s) => {
+            const isOpen = s.name === open;
+            return (
+              <li key={s.name}>
+                <button
+                  type="button"
+                  onClick={() => setOpen(isOpen ? null : s.name)}
+                  aria-expanded={isOpen}
+                  aria-controls="portfolio-sites"
+                  className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm transition ${
+                    isOpen
+                      ? 'border-clay-500 bg-clay-500 text-white'
+                      : 'border-stone-700 text-stone-200 hover:border-clay-400 hover:text-white'
+                  }`}
+                >
+                  {s.name}
+                  <span className={`text-xs ${isOpen ? 'text-clay-100' : 'text-stone-500'}`}>{s.sites.length}</span>
+                </button>
+              </li>
+            );
+          })}
         </ul>
+
+        <div id="portfolio-sites" aria-live="polite">
+          {active && (
+            <ul key={active.name} className="mt-6 grid gap-x-6 gap-y-2 border-t border-stone-800 pt-6 sm:grid-cols-2">
+              {active.sites.map((site) => (
+                <li key={site} className="flex items-center gap-3 text-stone-100">
+                  <span className="size-1.5 shrink-0 rounded-full bg-clay-400" aria-hidden="true" />
+                  {cleanSiteName(site)}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
     </Section>
   );
 }
 
-const interestIcons = [LuAmphora, LuBookOpen, LuGuitar, LuGamepad2];
+const interestIcons = { ai: LuSparkles, rocket: LuRocket, terminal: LuSquareTerminal, gauge: LuGauge };
 
 export function Interests({ index }) {
   return (
     <Section id="interests" index={index} title="Interests">
       <ul className="grid gap-4 sm:grid-cols-2">
-        {interests.map((item, i) => {
-          const Icon = interestIcons[i % interestIcons.length];
+        {interests.map((item) => {
+          const Icon = interestIcons[item.icon] ?? LuSparkles;
           return (
             <li key={item.title} className="flex gap-4 rounded-2xl bg-clay-50/70 p-5 dark:bg-stone-900/60">
               <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-clay-500 text-white">
