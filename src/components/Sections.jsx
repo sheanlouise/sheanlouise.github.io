@@ -1,7 +1,7 @@
 import { FiArrowUpRight, FiCheck } from 'react-icons/fi';
 import { useState } from 'react';
 import { LuGauge, LuRocket, LuSparkles, LuSquareTerminal } from 'react-icons/lu';
-import { profile, experience, education, skills, projects, wordpress, interests } from '../data/resume';
+import { profile, experience, education, skills, projects, wordpress, wordpressSitesLabel, interests } from '../data/resume';
 
 function Section({ id, index, title, children }) {
   return (
@@ -194,7 +194,7 @@ export function Portfolio({ index }) {
   return (
     <Section id="portfolio" index={index} title="WordPress portfolio">
       <div className="rounded-3xl bg-stone-900 p-8 text-stone-200 sm:p-10 dark:bg-stone-900/70">
-        <p className="font-display text-6xl font-bold text-clay-400 sm:text-7xl">35+</p>
+        <p className="font-display text-6xl font-bold text-clay-400 sm:text-7xl">{wordpressSitesLabel}</p>
         <p className="mt-3 max-w-prose text-lg leading-relaxed">{wordpress.summary}</p>
         <p className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-stone-400">Browse by industry</p>
         <ul className="mt-3 flex flex-wrap gap-2" aria-label="Industries">

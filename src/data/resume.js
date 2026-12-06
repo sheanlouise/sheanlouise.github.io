@@ -1,5 +1,80 @@
 // All site content lives here — edit this file to update the CV.
 
+// Years of experience are counted from this year, in the visitor's browser,
+// so the number goes up on its own every January without a rebuild.
+export const careerStartYear = 2017;
+export const yearsExperience = new Date().getFullYear() - careerStartYear;
+
+// Sites listed under each industry in the WordPress portfolio.
+// Names containing "dev" (staging/dev copies) have the "dev" part stripped on display.
+export const wordpress = {
+  sectors: [
+    {
+      name: 'Retail & e-commerce',
+      sites: [
+        'Mowers Galore',
+        'Just Cushions',
+        'Cushy',
+        'Furniture Court',
+        'Prestige Pianos & Organs',
+        'Piano Hire Australia',
+        'EZIKIT Kitchens',
+        'Lard Ass Butter',
+        'Robo House',
+      ],
+    },
+    {
+      name: 'Trades & transport',
+      sites: [
+        'Icon Transport Solutions',
+        'Best Exhaust',
+        'Heads Tractor Spares',
+        'Western Sydney Trailer for Hire',
+        'BuildStrong',
+        'JB Roofing',
+        'Ago Projects',
+      ],
+    },
+    {
+      name: 'Health & science',
+      sites: ['Biocellix', 'Epsilon Pharma', 'PharmEquip', 'BioStat Nexus', 'Kesta Fleming EFT'],
+    },
+    {
+      name: 'Professional services',
+      sites: [
+        'Elsum Family Law',
+        'Des Allen',
+        'Financfy',
+        'Lean Process Co.',
+        'MakeWay Migration',
+        'Meta Management',
+        'Datalink Technologies',
+        'Securiq',
+        'Xperto',
+        'Titros',
+        'Loop Web Design',
+      ],
+    },
+    {
+      name: 'Education & media',
+      sites: [
+        'Evo Academics',
+        'Australian Institute of International Affairs',
+        'My Life FM',
+        'Ultra106five',
+        'Explore Grow Go',
+        'TF Online',
+      ],
+    },
+  ],
+};
+
+// Total sites across all industries, rounded down to the nearest 5 (38 sites shows as 35 plus).
+// Updates on its own when sites are added to the lists above.
+export const wordpressSiteCount = wordpress.sectors.reduce((n, s) => n + s.sites.length, 0);
+export const wordpressSitesLabel = `${Math.floor(wordpressSiteCount / 5) * 5}+`;
+wordpress.summary = `Built and maintained ${wordpressSitesLabel} WordPress sites for Australian and overseas clients.`;
+
 export const profile = {
   firstName: 'Shean Louise',
   lastName: 'Margallo',
@@ -9,8 +84,8 @@ export const profile = {
   email: 'sheanlouisemargallo@gmail.com',
   phone: '+63 921 573 3164',
   summary:
-    'Web developer with 9+ years building and maintaining websites and web apps for clients in Australia, ' +
-    'the Philippines and overseas. I have built and maintained 35+ WordPress sites, and work across Laravel, ' +
+    `Web developer with ${yearsExperience}+ years building and maintaining websites and web apps for clients in Australia, ` +
+    `the Philippines and overseas. I have built and maintained ${wordpressSitesLabel} WordPress sites, and work across Laravel, ` +
     'React.js, CodeIgniter and WordPress, from front-end builds and backend development to deployment and ' +
     'third-party integrations. I also build full-stack React + Supabase products.',
   socials: [
@@ -98,34 +173,6 @@ export const projects = [
     status: 'In development',
   },
 ];
-
-// Sites listed under each industry in the WordPress portfolio.
-// Names containing "dev" (staging/dev copies) have the "dev" part stripped on display.
-export const wordpress = {
-  summary: 'Built and maintained 35+ WordPress sites for Australian and overseas clients.',
-  sectors: [
-    {
-      name: 'Retail & e-commerce',
-      sites: ['Mowers Galore', 'Just Cushions', 'Cushy', 'The Glasshouse Company', 'Plastics2U', 'The Whisky Club', 'Pool Poppits'],
-    },
-    {
-      name: 'Trades & transport',
-      sites: ['Icon Transport Solutions', 'Best Exhaust', 'Adams Engineering', 'MOCA Construction'],
-    },
-    {
-      name: 'Health & science',
-      sites: ['Dartnells Pharmacy', 'Biocellix', 'Epsilon'],
-    },
-    {
-      name: 'Professional services',
-      sites: ['Yield Financial', 'Force IT', 'J3 Trainers & Consultants', 'jmwebvision'],
-    },
-    {
-      name: 'Education & media',
-      sites: ['365 Dental Training', 'Sushi@ School'],
-    },
-  ],
-};
 
 export const skills = [
   { group: 'Front end', items: ['React.js', 'Vite', 'HTML', 'CSS', 'JavaScript'] },
