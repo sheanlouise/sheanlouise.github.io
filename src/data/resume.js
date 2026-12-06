@@ -167,10 +167,18 @@ export const projects = [
     url: 'https://greyowlstracker.space',
   },
   {
+    name: 'Tihap',
+    description:
+      'Capital and lending app for a savings group: members, yearly capital, one-month loans, a fund ledger and year-end shares, with invite-only accounts.',
+    stack: ['React', 'TypeScript', 'Supabase', 'Cloudflare Workers'],
+    url: 'https://tihap.greyowlstracker.space',
+  },
+  {
     name: 'Posora',
-    description: 'Point-of-sale and retail system with a mobile app.',
-    stack: ['Mobile app'],
-    status: 'In development',
+    description:
+      'Offline-first, multi-store point of sale for retail. Tills keep selling without internet and sync when back online, with roles for admins, staff and cashiers, and Android and iOS apps.',
+    stack: ['React', 'Vite', 'Supabase', 'Capacitor'],
+    url: 'https://posora.greyowlstracker.space',
   },
 ];
 
@@ -208,7 +216,7 @@ export const interests = [
   },
   {
     title: 'Building my own products',
-    text: 'Taking my own ideas from first sketch to launch: Kahon, Grey Owls Tracker and Posora.',
+    text: 'Taking my own ideas from first sketch to launch: Kahon, Grey Owls Tracker, Tihap and Posora.',
     icon: 'rocket',
   },
   {
