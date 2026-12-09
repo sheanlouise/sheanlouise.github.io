@@ -42,6 +42,19 @@ export function useReveal() {
   }, []);
 }
 
+// The current time, refreshed every `ms` milliseconds (for the live clocks).
+export function useNow(ms = 15000) {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), ms);
+    return () => clearInterval(timer);
+  }, [ms]);
+  return now;
+}
+
+export const formatTime = (date, zone) =>
+  new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: zone }).format(date);
+
 export function useTheme() {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
 

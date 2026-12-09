@@ -79,6 +79,16 @@ export const profile = {
   firstName: 'Shean Louise',
   lastName: 'Margallo',
   role: 'Web Developer',
+  // Big headline on the home card. The second line is drawn in the accent colour.
+  headline: ['Websites for clients.', 'Apps of my own.'],
+  intro:
+    `${yearsExperience}+ years building WordPress, Laravel and React sites for clients in Australia and the Philippines, ` +
+    'and shipping my own products on the side.',
+  // Shown as live clocks, so clients can see the time where I am and in Sydney.
+  timezones: [
+    { city: 'Bukidnon', zone: 'Asia/Manila' },
+    { city: 'Sydney', zone: 'Australia/Sydney' },
+  ],
   stack: 'Laravel · React · WordPress',
   location: 'Manolo Fortich, Bukidnon, Philippines · Open to remote',
   email: 'sheanlouisemargallo@gmail.com',
@@ -152,6 +162,25 @@ export const experience = [
   },
 ];
 
+// Scrolling strip of tools on the home card. Icons are matched by name in Hero.jsx.
+export const tools = [
+  'Claude Code',
+  'VS Code',
+  'Laravel',
+  'React',
+  'WordPress',
+  'WooCommerce',
+  'PHP',
+  'Supabase',
+  'Cloudflare',
+  'Vite',
+  'Tailwind CSS',
+  'TypeScript',
+  'GitHub',
+  'Fedora',
+];
+
+// image: screenshot in src/assets/projects/<image>.webp; accent: the app's own brand colour.
 export const projects = [
   {
     name: 'Kahon',
@@ -159,12 +188,17 @@ export const projects = [
       'Asana-style team task manager with projects, sections, assignees, priorities, comments, list and board views, and live updates.',
     stack: ['React', 'Supabase', 'Cloudflare Workers'],
     url: 'https://kahon.greyowlstracker.space',
+    image: 'kahon',
+    accent: '#3b5bdb',
   },
   {
     name: 'Grey Owls Tracker',
-    description: 'Software and data product.',
-    stack: ['Vite', 'React', 'Cloudflare Pages'],
+    description:
+      'Team operations tracker for leads and contributors: attendance with photo check-in, audits, shared resources and a browser extension.',
+    stack: ['React', 'TypeScript', 'Supabase', 'Cloudflare'],
     url: 'https://greyowlstracker.space',
+    image: 'greyowls',
+    accent: '#b3261e',
   },
   {
     name: 'Tihap',
@@ -172,6 +206,8 @@ export const projects = [
       'Capital and lending app for a savings group: members, yearly capital, one-month loans, a fund ledger and year-end shares, with invite-only accounts.',
     stack: ['React', 'TypeScript', 'Supabase', 'Cloudflare Workers'],
     url: 'https://tihap.greyowlstracker.space',
+    image: 'tihap',
+    accent: '#1b6e3e',
   },
   {
     name: 'Posora',
@@ -179,6 +215,8 @@ export const projects = [
       'Offline-first, multi-store point of sale for retail. Tills keep selling without internet and sync when back online, with roles for admins, staff and cashiers, and Android and iOS apps.',
     stack: ['React', 'Vite', 'Supabase', 'Capacitor'],
     url: 'https://posora.greyowlstracker.space',
+    image: 'posora',
+    accent: '#b42318',
   },
 ];
 
